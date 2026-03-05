@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPay — Brand System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --blue:       #116EF0;
+      --blue-sky:   #DCEAF8;
+      --yellow:     #EAED68;
+      --beige:      #FFF7E9;
+      --pink:       #FFE3E4;
+      --black:      #000000;
+      --white:      #FFFFFF;
+      --gray-100:   #F5F5F5;
+      --gray-200:   #E8E8E8;
+      --gray-400:   #999999;
+      --gray-600:   #555555;
+      --gray-800:   #222222;
+      --nav-w:      260px;
+      --content-max: 1100px;
+      --radius:     12px;
+      --font-main:  'Inter', sans-serif;
+      --font-serif: 'Playfair Display', serif;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-main);
+      background: var(--white);
+      color: var(--black);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ─── SIDEBAR NAV ────────────────────────────────────── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--nav-w);
+      height: 100vh;
+      background: var(--white);
+      border-right: 1px solid var(--gray-200);
+      overflow-y: auto;
+      z-index: 100;
+      padding: 32px 0 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-logo {
+      padding: 0 24px 32px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .sidebar-logo .wordmark {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--blue);
+    }
+    .sidebar-logo .tagline {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--gray-400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .nav-group { margin-top: 24px; }
+    .nav-group-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      padding: 0 24px;
+      margin-bottom: 6px;
+    }
+    .nav-item {
+      display: block;
+      padding: 9px 24px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--gray-600);
+      text-decoration: none;
+      transition: color 0.15s, background 0.15s;
+      border-left: 2px solid transparent;
+    }
+    .nav-item:hover { color: var(--black); background: var(--gray-100); }
+    .nav-item.active {
+      color: var(--blue);
+      font-weight: 600;
+      border-left-color: var(--blue);
+      background: rgba(17,110,240,0.05);
+    }
+    .nav-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 20px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge-new  { background: var(--blue); color: var(--white); }
+    .badge-wip  { background: var(--yellow); color: var(--black); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 24px 24px 0;
+      border-top: 1px solid var(--gray-200);
+      font-size: 11px;
+      color: var(--gray-400);
+      line-height: 1.6;
+    }
+
+    /* ─── MAIN CONTENT ───────────────────────────────────── */
+    #main {
+      margin-left: var(--nav-w);
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    /* ─── SECTION WRAPPER ────────────────────────────────── */
+    .section {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 100px 64px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .section:last-child { border-bottom: none; }
+
+    /* ─── HERO COVER ─────────────────────────────────────── */
+    #cover {
+      max-width: 100%;
+      padding: 0;
+      border-bottom: none;
+    }
+    .cover-inner {
+      background: var(--blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 64px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-inner::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .cover-inner::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: 40%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+    .cover-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 24px;
+    }
+    .cover-title {
+      font-size: clamp(64px, 8vw, 120px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 40px;
+    }
+    .cover-meta {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+    }
+    .cover-meta span { font-weight: 500; }
+    .cover-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* ─── SECTION HEADER ─────────────────────────────────── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      margin-bottom: 32px;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--blue);
+    }
+    .section-body {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--gray-600);
+      max-width: 640px;
+    }
+
+    /* ─── TWO-COL LAYOUT ─────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .two-col-3-2 {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* ─── CARD ───────────────────────────────────────────── */
+    .card {
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+    .card-dark {
+      background: var(--black);
+      border-radius: var(--radius);
+      padding: 32px;
+      color: var(--white);
+    }
+    .card-blue {
+      background: var(--blue);
+      border-radius: var(--radius);
+      padding: 32px;
+      color: var(--white);
+    }
+    .card-sky {
+      background: var(--blue-sky);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    /* ─── MANIFESTO BLOCK ────────────────────────────────── */
+    .manifesto-block {
+      background: var(--black);
+      border-radius: 20px;
+      padding: 64px;
+      color: var(--white);
+    }
+    .manifesto-block p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 20px;
+    }
+    .manifesto-block p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+    .manifesto-block .manifesto-end {
+      margin-top: 40px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+    }
+    .manifesto-block .manifesto-end em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    /* ─── BRAND BELIEF / PROMISE ─────────────────────────── */
+    .belief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .belief-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+    .belief-card .bc-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 12px;
+    }
+    .belief-card .bc-text {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--black);
+    }
+
+    /* ─── PERSONALITY PILLS ──────────────────────────────── */
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1.5px solid var(--gray-200);
+      color: var(--black);
+      background: var(--white);
+    }
+    .pill .pill-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    /* ─── OPERATING LANGUAGE ─────────────────────────────── */
+    .verb-hero {
+      background: var(--black);
+      border-radius: 20px;
+      padding: 64px;
+      overflow: hidden;
+      position: relative;
+    }
+    .verb-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(17,110,240,0.15);
+    }
+    .verb-list {
+      list-style: none;
+      position: relative;
+      z-index: 1;
+    }
+    .verb-list li {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.15);
+      transition: color 0.2s;
+      cursor: default;
+    }
+    .verb-list li:hover { color: var(--white); }
+    .verb-list li.featured { color: var(--white); }
+    .verb-list li.blue { color: var(--blue); }
+
+    .verb-rules {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    .verb-rule {
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .verb-rule .vr-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .verb-rule .vr-text {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    /* ─── MESSAGING FORMULA ──────────────────────────────── */
+    .formula-block {
+      background: var(--blue-sky);
+      border-radius: 20px;
+      padding: 48px;
+    }
+    .formula-block .formula-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 32px;
+    }
+    .formula-example {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .formula-col .fc-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 16px;
+    }
+    .formula-col .fc-verbs {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--black);
+    }
+    .formula-col .fc-brand {
+      margin-top: 24px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .formula-col .fc-tagline {
+      font-size: 14px;
+      color: var(--gray-600);
+      margin-top: 4px;
+    }
+
+    /* ─── CAMPAIGN BLOCK ─────────────────────────────────── */
+    .campaign-hero {
+      background: var(--black);
+      border-radius: 20px;
+      padding: 64px;
+      text-align: center;
+    }
+    .campaign-hero .ch-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 32px;
+    }
+    .campaign-hero .ch-title {
+      font-size: clamp(48px, 6vw, 96px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+    .campaign-hero .ch-title em {
+      font-style: normal;
+      color: var(--blue);
+    }
+    .campaign-hero .ch-body {
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.5);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ─── DIVIDER ─────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--gray-200);
+      margin: 64px 0;
+    }
+
+    /* ─── SUBSECTION TITLE ───────────────────────────────── */
+    .sub-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .sub-body {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--gray-600);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    /* ─── SCROLLSPY ACTIVE ───────────────────────────────── */
+    .nav-item.active {
+      color: var(--blue);
+      font-weight: 600;
+      border-left-color: var(--blue);
+      background: rgba(17,110,240,0.05);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #sidebar { display: none; }
+      #main { margin-left: 0; }
+      .section { padding: 64px 24px; }
+      .two-col, .two-col-3-2, .belief-grid, .formula-example { grid-template-columns: 1fr; }
+      .verb-rules { grid-template-columns: 1fr; }
+      .cover-inner { padding: 40px 32px; }
+      .manifesto-block { padding: 40px; }
+      .verb-hero { padding: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════════════════ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="wordmark">netpay</div>
+    <div class="tagline">Brand System — 2026</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Brand Core</div>
+    <a href="#cover"       class="nav-item active">Portada</a>
+    <a href="#brand-idea"  class="nav-item">Brand Idea</a>
+    <a href="#manifesto"   class="nav-item">Manifiesto</a>
+    <a href="#personality" class="nav-item">Personalidad</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Brand Language</div>
+    <a href="#language"  class="nav-item">Operating Language</a>
+    <a href="#formula"   class="nav-item">Messaging Formula</a>
+    <a href="#campaign"  class="nav-item">Campaign <span class="nav-badge badge-new">NEW</span></a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Visual System</div>
+    <a href="#logo"       class="nav-item">Logo <span class="nav-badge badge-wip">WIP</span></a>
+    <a href="#color"      class="nav-item">Color</a>
+    <a href="#typography" class="nav-item">Tipografía</a>
+    <a href="#shapes"     class="nav-item">Shapes &amp; Layout</a>
+    <a href="#icons"      class="nav-item">Icon System</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Photography</div>
+    <a href="#photo-principles" class="nav-item">Principios</a>
+    <a href="#photo-environments" class="nav-item">Ambientes</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Components</div>
+    <a href="#ui-components"      class="nav-item">UI Components</a>
+    <a href="#payment-components" class="nav-item">Payment UI</a>
+    <a href="#pos-interface"      class="nav-item">POS Interface</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Applications</div>
+    <a href="#applications"    class="nav-item">Aplicaciones</a>
+    <a href="#campaign-toolkit" class="nav-item">Campaign Toolkit</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Assets</div>
+    <a href="#assets" class="nav-item">Descargas</a>
+  </div>
+
+  <div class="sidebar-footer">
+    <div>Marzo 2026 — México</div>
+    <div style="margin-top:4px; color: var(--blue); font-weight:600;">Confidential</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN
+════════════════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- ── COVER ─────────────────────────────────────────── -->
+  <section id="cover" class="section">
+    <div class="cover-inner">
+      <div class="cover-label">Brand System — Playbook 2026</div>
+      <h1 class="cover-title">Brand<br>Guidelines.</h1>
+      <div class="cover-meta">
+        <span>netpay</span>
+        <div class="cover-dot"></div>
+        <span>Connecting business in motion.</span>
+        <div class="cover-dot"></div>
+        <span>México, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BRAND IDEA ─────────────────────────────────────── -->
+  <section id="brand-idea" class="section">
+    <div class="two-col-3-2">
+      <div>
+        <div class="section-label">01 — Brand Core</div>
+        <h2 class="section-title">Connecting<br>business<br><em>in motion.</em></h2>
+        <p class="section-body">
+          NetPay conecta el flujo de los negocios. No es solo una herramienta de pago: es el lugar donde las operaciones suceden. El punto donde tu negocio se conecta, continúa y crece.
+        </p>
+        <div class="divider"></div>
+        <div class="belief-grid">
+          <div class="belief-card">
+            <div class="bc-label">Brand Belief</div>
+            <div class="bc-text">Los negocios no pueden detenerse. NetPay existe para mantenerlos operando.</div>
+          </div>
+          <div class="belief-card">
+            <div class="bc-label">Brand Promise</div>
+            <div class="bc-text">Continuidad operacional. Siempre conectado, siempre funcionando.</div>
+          </div>
+          <div class="belief-card">
+            <div class="bc-label">Brand Idea</div>
+            <div class="bc-text">The network that moves business. La red que impulsa los negocios.</div>
+          </div>
+          <div class="belief-card">
+            <div class="bc-label">Brand Purpose</div>
+            <div class="bc-text">Generar valor económico y social para los negocios de México.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card-blue" style="height:100%; min-height:480px; display:flex; flex-direction:column; justify-content:flex-end;">
+          <div style="font-size:48px; font-weight:800; line-height:1.1; letter-spacing:-0.02em; margin-bottom:24px;">
+            cobra.<br>vende.<br>continúa.
+          </div>
+          <div style="font-size:16px; font-weight:600; opacity:0.7;">
+            netpay.<br>
+            <span style="font-weight:400; font-size:14px;">Donde tu negocio se conecta.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MANIFESTO ──────────────────────────────────────── -->
+  <section id="manifesto" class="section">
+    <div class="section-label">02 — Manifiesto</div>
+    <h2 class="section-title" style="margin-bottom:48px;">La economía<br>no vive en<br><em>un solo lugar.</em></h2>
+    <div class="manifesto-block">
+      <p>La economía no vive en un solo lugar. Sucede en oficinas, en comercios, en mostradores y en pantallas. Donde alguien vende, cobra, paga y vuelve a intentarlo.</p>
+      <p>Sucede, sobre todo, en los <strong>pequeños y medianos negocios</strong> que sostienen el movimiento diario de la economía.</p>
+      <p>Durante mucho tiempo, ese movimiento ha estado fragmentado. Diseñado para otros ritmos. Otras escalas. Otras realidades.</p>
+      <p>Creemos que los negocios crecen cuando están conectados: a clientes, a plataformas, a oportunidades.</p>
+      <p>Por eso no somos solo pagos. <strong>Somos red. Somos infraestructura viva.</strong> Somos el sistema que acompaña a los negocios mientras avanzan.</p>
+      <div class="manifesto-end">
+        Porque cuando el dinero fluye,<br>
+        la economía se mueve.<br>
+        Y cuando la economía se mueve,<br>
+        <em>los negocios crecen.</em><br><br>
+        netpay<br>
+        <span style="font-size:16px; font-weight:400; color:rgba(255,255,255,0.5);">Connecting business in motion.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PERSONALITY ────────────────────────────────────── -->
+  <section id="personality" class="section">
+    <div class="section-label">03 — Personalidad de Marca</div>
+    <h2 class="section-title">Una marca<br><em>que opera.</em></h2>
+    <p class="section-body">
+      NetPay tiene una personalidad definida y consistente. Estos atributos guían cómo la marca se comunica, se ve y se comporta en todos los puntos de contacto.
+    </p>
+    <div class="pill-grid">
+      <div class="pill"><div class="pill-dot"></div>Confiable</div>
+      <div class="pill"><div class="pill-dot"></div>Directa</div>
+      <div class="pill"><div class="pill-dot"></div>Operacional</div>
+      <div class="pill"><div class="pill-dot"></div>Mexicana</div>
+      <div class="pill"><div class="pill-dot"></div>Resiliente</div>
+      <div class="pill"><div class="pill-dot"></div>Tecnológica</div>
+      <div class="pill"><div class="pill-dot"></div>Dinámica</div>
+      <div class="pill"><div class="pill-dot"></div>Ágil</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="two-col">
+      <div class="card-dark">
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:20px;">Cómo habla netpay</div>
+        <div style="font-size:18px; font-weight:700; line-height:1.5; color:var(--white);">
+          Directa. Sin rodeos.<br>Con verbos de acción.<br>En el idioma del negocio.
+        </div>
+        <div style="margin-top:24px; font-size:14px; color:rgba(255,255,255,0.5); line-height:1.7;">
+          NetPay no habla de tecnología por hablar. Habla de lo que el negocio necesita hacer: cobrar, vender, crecer, continuar.
+        </div>
+      </div>
+      <div class="card-sky">
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); margin-bottom:20px;">Cómo se ve netpay</div>
+        <div style="font-size:18px; font-weight:700; line-height:1.5; color:var(--black);">
+          Limpia. Mínima.<br>Editorial. Tecnológica.<br>Con ritmo y movimiento.
+        </div>
+        <div style="margin-top:24px; font-size:14px; color:var(--gray-600); line-height:1.7;">
+          Grandes espacios blancos. Tipografía bold. Puntos de conexión. Una marca que visualmente expresa que opera.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       BRAND LANGUAGE
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- ── OPERATING LANGUAGE ────────────────────────────── -->
+  <section id="language" class="section">
+    <div class="section-label">04 — Brand Language</div>
+    <h2 class="section-title">Operating<br><em>Language.</em></h2>
+    <p class="section-body">
+      NetPay se comunica a través de verbos operacionales. El lenguaje de la marca describe acciones que los negocios realizan. Siempre en minúsculas. Siempre con punto final.
+    </p>
+
+    <div class="verb-hero" style="margin-top:48px;">
+      <ul class="verb-list">
+        <li class="featured">cobra.</li>
+        <li class="blue">vende.</li>
+        <li>conecta.</li>
+        <li>coordina.</li>
+        <li class="featured">controla.</li>
+        <li>sincroniza.</li>
+        <li>recibe.</li>
+        <li>prepara.</li>
+        <li class="blue">atiende.</li>
+        <li>resuelve.</li>
+        <li>optimiza.</li>
+        <li class="featured">continúa.</li>
+      </ul>
+    </div>
+
+    <div class="verb-rules">
+      <div class="verb-rule">
+        <div class="vr-num">01</div>
+        <div class="vr-text"><strong>Minúsculas.</strong> Los verbos siempre se escriben en minúsculas para mantener la humildad operacional de la marca.</div>
+      </div>
+      <div class="verb-rule">
+        <div class="vr-num">02</div>
+        <div class="vr-text"><strong>Punto final.</strong> Cada verbo termina con punto. Comunica certeza, determinación y acción completada.</div>
+      </div>
+      <div class="verb-rule">
+        <div class="vr-num">03</div>
+        <div class="vr-text"><strong>Como headlines.</strong> Los verbos se usan como titulares principales en campañas, interfaces y comunicación de marca.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MESSAGING FORMULA ──────────────────────────────── -->
+  <section id="formula" class="section">
+    <div class="section-label">05 — Messaging Formula</div>
+    <h2 class="section-title">La fórmula<br><em>de la marca.</em></h2>
+    <p class="section-body">
+      La estructura base de comunicación de NetPay combina tres verbos operacionales seguidos del nombre de la marca y el tagline. Simple, poderosa, repetible.
+    </p>
+
+    <div class="formula-block" style="margin-top:48px;">
+      <div class="formula-title">Estructura base</div>
+      <div class="formula-example">
+        <div class="formula-col">
+          <div class="fc-label">Estructura</div>
+          <div class="fc-verbs">
+            [verbo].<br>
+            [verbo].<br>
+            [verbo].
+          </div>
+          <div class="fc-brand">netpay.</div>
+          <div class="fc-tagline">Donde tu negocio se conecta.</div>
+        </div>
+        <div class="formula-col">
+          <div class="fc-label">Ejemplo</div>
+          <div class="fc-verbs">
+            cobra.<br>
+            vende.<br>
+            continúa.
+          </div>
+          <div class="fc-brand">netpay.</div>
+          <div class="fc-tagline">Donde tu negocio se conecta.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub-title">Más ejemplos de aplicación</div>
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; margin-top:24px;">
+      <div class="card">
+        <div style="font-size:22px; font-weight:800; line-height:1.3; margin-bottom:16px;">
+          agenda.<br>recibe.<br>acompaña.
+        </div>
+        <div style="font-size:13px; font-weight:600; color:var(--blue);">netpay.</div>
+        <div style="font-size:12px; color:var(--gray-400);">Servicios profesionales</div>
+      </div>
+      <div class="card">
+        <div style="font-size:22px; font-weight:800; line-height:1.3; margin-bottom:16px;">
+          opera.<br>gestiona.<br>continúa.
+        </div>
+        <div style="font-size:13px; font-weight:600; color:var(--blue);">netpay.</div>
+        <div style="font-size:12px; color:var(--gray-400);">Retail y comercio</div>
+      </div>
+      <div class="card">
+        <div style="font-size:22px; font-weight:800; line-height:1.3; margin-bottom:16px;">
+          planea.<br>decide.<br>ejecuta.
+        </div>
+        <div style="font-size:13px; font-weight:600; color:var(--blue);">netpay.</div>
+        <div style="font-size:12px; color:var(--gray-400);">Gasolineras y servicios</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CAMPAIGN ───────────────────────────────────────── -->
+  <section id="campaign" class="section">
+    <div class="section-label">06 — Campaign</div>
+    <h2 class="section-title">netpay<br><em>no se raja.</em></h2>
+    <p class="section-body">
+      México es un país que trabaja. Los negocios abren cada día. Venden. Cobran. Siguen operando bajo presión. NetPay está construido para esa realidad.
+    </p>
+
+    <div class="campaign-hero" style="margin-top:48px;">
+      <div class="ch-eyebrow">Campaign Concept 2026</div>
+      <div class="ch-title">netpay<br><em>no se raja.</em></div>
+      <div class="ch-body">
+        México es un país que trabaja. Los negocios abren cada día. Venden. Cobran. Siguen operando bajo presión. NetPay está construido para esa realidad. Por eso NetPay no se raja.
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:48px;">
+      <div class="card">
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Insight</div>
+        <div style="font-size:18px; font-weight:700; line-height:1.5;">México es un país que trabaja. Los negocios no paran.</div>
+        <div style="margin-top:16px; font-size:14px; color:var(--gray-600); line-height:1.7;">Cada día millones de negocios abren sus puertas, atienden clientes, cobran y vuelven a intentarlo. Esa resiliencia es el corazón de la economía mexicana.</div>
+      </div>
+      <div class="card-dark">
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:16px;">Territorio</div>
+        <div style="font-size:18px; font-weight:700; line-height:1.5; color:var(--white);">Resiliencia operacional. La marca que no te falla.</div>
+        <div style="margin-top:16px; font-size:14px; color:rgba(255,255,255,0.5); line-height:1.7;">NetPay se posiciona como el aliado tecnológico que siempre está disponible, que no se cae, que no te deja tirado cuando más lo necesitas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       VISUAL SYSTEM
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- ── LOGO ──────────────────────────────────────────── -->
+  <section id="logo" class="section">
+    <div class="section-label">07 — Visual System / Logo</div>
+    <h2 class="section-title">Positive<br>&amp; <em>Negative.</em></h2>
+    <p class="section-body">
+      El logo de NetPay representa el punto donde la operación de los negocios sucede. Un sistema simple que comunica conexión, continuidad y crecimiento.
+    </p>
+
+    <div class="two-col" style="margin-top:48px;">
+      <div style="background:var(--gray-100); border-radius:20px; padding:64px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:280px;">
+        <div style="font-size:52px; font-weight:900; letter-spacing:-0.04em; color:var(--black);">netpay<span style="color:var(--blue);">.</span></div>
+        <div style="margin-top:32px; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400);">Main · Positive</div>
+      </div>
+      <div style="background:var(--black); border-radius:20px; padding:64px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:280px;">
+        <div style="font-size:52px; font-weight:900; letter-spacing:-0.04em; color:var(--white);">netpay<span style="color:var(--blue);">.</span></div>
+        <div style="margin-top:32px; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.3);">Main · Negative</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub-title">Anatomía del logotipo</div>
+    <div class="sub-body">El logo de NetPay es el punto donde la operación de los negocios sucede. Cada elemento tiene un significado preciso.</div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:24px;">
+      <div class="card">
+        <div style="font-size:32px; font-weight:800; color:var(--blue); margin-bottom:12px;">n↑</div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">Asta ascendente</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">La "n" incorpora un gesto ascendente que muestra el crecimiento del negocio. Representa el impulso a quienes mueven la economía mexicana.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:32px; font-weight:800; color:var(--blue); margin-bottom:12px;">●</div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">El punto de conexión</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">Somos una red. El punto de encuentro entre los negocios y su operación. Simboliza el momento y el lugar donde el negocio se conecta, continúa y crece.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:32px; font-weight:800; color:var(--blue); margin-bottom:12px;">→</div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">Ritmo dinámico</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">Sutil inclinación que sugiere movimiento constante del negocio. "Te entendemos. Vamos a tu mismo ritmo."</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub-title">Versiones del logo</div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px;">
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px 16px; text-align:center;">
+        <div style="font-size:28px; font-weight:900; letter-spacing:-0.03em; color:var(--black);">netpay<span style="color:var(--blue);">.</span></div>
+        <div style="margin-top:16px; font-size:11px; color:var(--gray-400); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Full Color</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px 16px; text-align:center; background:var(--black);">
+        <div style="font-size:28px; font-weight:900; letter-spacing:-0.03em; color:var(--white);">netpay<span style="color:var(--blue);">.</span></div>
+        <div style="margin-top:16px; font-size:11px; color:rgba(255,255,255,0.3); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Negativo</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px 16px; text-align:center;">
+        <div style="font-size:28px; font-weight:900; letter-spacing:-0.03em; color:var(--black);">netpay.</div>
+        <div style="margin-top:16px; font-size:11px; color:var(--gray-400); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Monocromático</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px 16px; text-align:center; background:var(--blue);">
+        <div style="font-size:28px; font-weight:900; letter-spacing:-0.03em; color:var(--white);">netpay.</div>
+        <div style="margin-top:16px; font-size:11px; color:rgba(255,255,255,0.5); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Sobre azul</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COLOR ──────────────────────────────────────────── -->
+  <section id="color" class="section">
+    <div class="section-label">08 — Color System</div>
+    <h2 class="section-title">Color<br><em>System.</em></h2>
+    <p class="section-body">
+      El azul NetPay debe dominar el sistema. Los colores de soporte se usan de forma selectiva como acentos editoriales. El negro y blanco son la base neutral del sistema.
+    </p>
+
+    <div class="sub-title" style="margin-top:48px;">Color Primario</div>
+    <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px; margin-top:24px;">
+      <div style="background:#116EF0; border-radius:16px; padding:40px; color:white;">
+        <div style="font-size:48px; font-weight:900; letter-spacing:-0.03em; margin-bottom:32px;">Aa</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px;">NetPay Blue</div>
+        <div style="font-size:13px; opacity:0.7;">#116EF0</div>
+        <div style="font-size:12px; opacity:0.5; margin-top:4px;">RGB 17, 110, 240</div>
+        <div style="margin-top:16px; font-size:12px; opacity:0.6; line-height:1.6;">Color principal. Domina el sistema. Representa conexión, tecnología y confianza.</div>
+      </div>
+      <div style="background:#000000; border-radius:16px; padding:32px; color:white;">
+        <div style="font-size:36px; font-weight:900; margin-bottom:24px;">Aa</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px;">Black</div>
+        <div style="font-size:13px; opacity:0.7;">#000000</div>
+        <div style="font-size:12px; opacity:0.5; margin-top:4px;">RGB 0, 0, 0</div>
+      </div>
+      <div style="background:#FFFFFF; border-radius:16px; padding:32px; border:1px solid var(--gray-200);">
+        <div style="font-size:36px; font-weight:900; margin-bottom:24px; color:var(--black);">Aa</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px; color:var(--black);">White</div>
+        <div style="font-size:13px; color:var(--gray-400);">#FFFFFF</div>
+        <div style="font-size:12px; color:var(--gray-400); margin-top:4px;">RGB 255, 255, 255</div>
+      </div>
+    </div>
+
+    <div class="sub-title" style="margin-top:48px;">Colores de Soporte</div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px;">
+      <div style="background:#DCEAF8; border-radius:16px; padding:32px;">
+        <div style="font-size:28px; font-weight:900; margin-bottom:20px; color:var(--black);">Aa</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px; color:var(--black);">Sky Blue</div>
+        <div style="font-size:13px; color:var(--gray-600);">#DCEAF8</div>
+        <div style="margin-top:12px; font-size:12px; color:var(--gray-600); line-height:1.5;">Fondos suaves, áreas de contenido editorial.</div>
+      </div>
+      <div style="background:#EAED68; border-radius:16px; padding:32px;">
+        <div style="font-size:28px; font-weight:900; margin-bottom:20px; color:var(--black);">Aa</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px; color:var(--black);">Yellow</div>
+        <div style="font-size:13px; color:var(--gray-600);">#EAED68</div>
+        <div style="margin-top:12px; font-size:12px; color:var(--gray-600); line-height:1.5;">Acentos de energía, highlights en campaña.</div>
+      </div>
+      <div style="background:#FFF7E9; border-radius:16px; padding:32px; border:1px solid var(--gray-200);">
+        <div style="font-size:28px; font-weight:900; margin-bottom:20px; color:var(--black);">Aa</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px; color:var(--black);">Beige</div>
+        <div style="font-size:13px; color:var(--gray-600);">#FFF7E9</div>
+        <div style="margin-top:12px; font-size:12px; color:var(--gray-600); line-height:1.5;">Fondos cálidos, secciones de fotografía.</div>
+      </div>
+      <div style="background:#FFE3E4; border-radius:16px; padding:32px; border:1px solid var(--gray-200);">
+        <div style="font-size:28px; font-weight:900; margin-bottom:20px; color:var(--black);">Aa</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px; color:var(--black);">Pink</div>
+        <div style="font-size:13px; color:var(--gray-600);">#FFE3E4</div>
+        <div style="margin-top:12px; font-size:12px; color:var(--gray-600); line-height:1.5;">Acentos suaves, uso muy selectivo.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-title">Reglas de uso</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px;">
+      <div class="card">
+        <div style="font-size:13px; font-weight:700; color:var(--blue); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.08em;">✓ Usar</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.8;">
+          El azul debe dominar en todos los materiales.<br>
+          Negro y blanco como base neutral.<br>
+          Colores de soporte solo como acentos editoriales.<br>
+          Máximo 2 colores de soporte por pieza.
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px; font-weight:700; color:#E53935; margin-bottom:12px; text-transform:uppercase; letter-spacing:0.08em;">✗ Evitar</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.8;">
+          No usar colores de soporte como color dominante.<br>
+          No mezclar más de 3 colores en una pieza.<br>
+          No usar gradientes complejos.<br>
+          No alterar los valores HEX definidos.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TYPOGRAPHY ─────────────────────────────────────── -->
+  <section id="typography" class="section">
+    <div class="section-label">09 — Typography</div>
+    <h2 class="section-title">Typography.</h2>
+
+    <div class="two-col-3-2" style="margin-top:48px;">
+      <div>
+        <div class="sub-title">Tipografía Principal: Inter</div>
+        <div class="sub-body">Inter es nuestra tipografía principal. Moderna, limpia y altamente legible en pantallas. Disponible en la librería de Google Fonts. Nos identifica como una marca contemporánea y digital.</div>
+        <div style="font-size:80px; font-weight:900; letter-spacing:-0.04em; line-height:1; color:var(--black); margin:32px 0;">Inter<br>ABCabc<br>1234567890</div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-weight:300;">Light 300</span>
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-weight:400;">Regular 400</span>
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-weight:500;">Medium 500</span>
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-weight:600;">Semibold 600</span>
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-weight:700;">Bold 700</span>
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-weight:800;">Extrabold 800</span>
+        </div>
+      </div>
+      <div class="card-blue" style="display:flex; flex-direction:column; justify-content:center; min-height:400px;">
+        <div style="font-size:36px; font-weight:800; line-height:1.2; margin-bottom:24px;">
+          Make writing<br>and messages<br>legible and<br>beautiful.
+        </div>
+        <div style="font-size:13px; opacity:0.6; line-height:1.6;">Inter — Primary typeface<br>Bold 700 · 36pt · -2% tracking</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="two-col-3-2">
+      <div>
+        <div class="sub-title">Tipografía Secundaria: Playfair Display</div>
+        <div class="sub-body">Playfair Display nos da una identidad elegante, premium y sofisticada. Crea un balance con la forma contemporánea de Inter. Se usa para acentos editoriales, palabras de cierre y declaraciones destacadas.</div>
+        <div style="font-size:72px; font-weight:700; letter-spacing:-0.03em; line-height:1; font-family:'Playfair Display', serif; color:var(--black); margin:32px 0;">Playfair<br><em>Display.</em></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px;">
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-family:'Playfair Display',serif; font-weight:400;">Regular 400</span>
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-family:'Playfair Display',serif; font-weight:600;">Semibold 600</span>
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-family:'Playfair Display',serif; font-weight:700;">Bold 700</span>
+          <span style="padding:8px 16px; background:var(--gray-100); border-radius:8px; font-size:13px; font-family:'Playfair Display',serif; font-style:italic;">Italic</span>
+        </div>
+      </div>
+      <div style="background:var(--black); border-radius:20px; padding:40px; display:flex; flex-direction:column; justify-content:center; min-height:360px;">
+        <div style="font-family:'Playfair Display',serif; font-size:32px; font-style:italic; line-height:1.4; color:var(--white); margin-bottom:24px;">
+          "Donde tu negocio se conecta."
+        </div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.4);">Playfair Display — Secondary typeface<br>Italic 400 · 32pt · Editorial use</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub-title">Escala tipográfica</div>
+    <div style="margin-top:32px; display:flex; flex-direction:column; gap:0;">
+      <div style="padding:32px; background:var(--blue-sky); border-radius:16px 16px 0 0; border-bottom:1px solid rgba(0,0,0,0.05);">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:12px;">Display · 80–120pt · Bold</div>
+        <div style="font-size:clamp(48px,6vw,80px); font-weight:800; letter-spacing:-0.04em; line-height:1;">cobra.</div>
+      </div>
+      <div style="padding:32px; background:var(--blue-sky); border-bottom:1px solid rgba(0,0,0,0.05);">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:12px;">Heading 1 · 48–64pt · Bold</div>
+        <div style="font-size:clamp(36px,4vw,56px); font-weight:800; letter-spacing:-0.03em; line-height:1;">Brand Guidelines.</div>
+      </div>
+      <div style="padding:32px; background:var(--blue-sky); border-bottom:1px solid rgba(0,0,0,0.05);">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:12px;">Heading 2 · 32–40pt · Semibold</div>
+        <div style="font-size:clamp(24px,3vw,36px); font-weight:600; letter-spacing:-0.02em; line-height:1.2;">Visual System</div>
+      </div>
+      <div style="padding:32px; background:var(--blue-sky); border-bottom:1px solid rgba(0,0,0,0.05);">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:12px;">Body · 16–18pt · Regular</div>
+        <div style="font-size:17px; font-weight:400; line-height:1.75; color:var(--gray-600); max-width:600px;">NetPay conecta el flujo de los negocios. No es solo una herramienta de pago: es el lugar donde las operaciones suceden.</div>
+      </div>
+      <div style="padding:32px; background:var(--blue-sky); border-radius:0 0 16px 16px;">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:12px;">Caption · 11–13pt · Medium</div>
+        <div style="font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400);">Visual System — Color — Typography</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SHAPES & LAYOUT ────────────────────────────────── -->
+  <section id="shapes" class="section">
+    <div class="section-label">10 — Shapes &amp; Layout</div>
+    <h2 class="section-title">Shape<br><em>System.</em></h2>
+    <p class="section-body">El sistema visual usa formas orgánicas: puntos de conexión azules, máscaras ovales para imágenes y grandes espacios blancos. Las formas deben sentirse fluidas y conectadas.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px;">
+      <div class="card" style="text-align:center; padding:48px 32px;">
+        <div style="width:80px; height:80px; border-radius:50%; background:var(--blue); margin:0 auto 24px;"></div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">Dot · Nodo de conexión</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">El punto azul representa el nodo de conexión. Elemento clave del sistema visual.</div>
+      </div>
+      <div class="card" style="text-align:center; padding:48px 32px;">
+        <div style="width:80px; height:100px; border-radius:50%; background:var(--gray-200); margin:0 auto 24px; overflow:hidden;">
+          <div style="width:100%; height:100%; background:linear-gradient(135deg,var(--blue-sky),var(--blue));"></div>
+        </div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">Oval Mask · Imágenes</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">Las imágenes se encuadran en máscaras ovales o circulares para un look editorial.</div>
+      </div>
+      <div class="card" style="text-align:center; padding:48px 32px;">
+        <div style="width:100%; height:80px; background:var(--gray-100); border-radius:8px; margin-bottom:24px; display:flex; align-items:center; justify-content:center;">
+          <div style="display:flex; gap:8px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--blue);"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--blue);opacity:0.4;"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--blue);opacity:0.2;"></div>
+          </div>
+        </div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">Whitespace · Espacio</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">Grandes espacios blancos. El silencio visual es parte del sistema de diseño.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub-title">Grid System</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px;">
+      <div class="card">
+        <div style="font-size:13px; font-weight:600; color:var(--blue); margin-bottom:16px; text-transform:uppercase; letter-spacing:0.08em;">Grid</div>
+        <div style="font-size:32px; font-weight:800; color:var(--black); margin-bottom:8px;">12</div>
+        <div style="font-size:14px; color:var(--gray-600);">columnas · Grid de 12 columnas para todos los layouts</div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px; font-weight:600; color:var(--blue); margin-bottom:16px; text-transform:uppercase; letter-spacing:0.08em;">Spacing</div>
+        <div style="font-size:32px; font-weight:800; color:var(--black); margin-bottom:8px;">8px</div>
+        <div style="font-size:14px; color:var(--gray-600);">base · Sistema de espaciado en múltiplos de 8px</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ICON SYSTEM ────────────────────────────────────── -->
+  <section id="icons" class="section">
+    <div class="section-label">11 — Icon System</div>
+    <h2 class="section-title">Icon<br><em>System.</em></h2>
+    <p class="section-body">Los íconos de NetPay deben ser mínimos, geométricos y en estilo outline. Inspirados en Stripe Icons y Material Design.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-top:48px;">
+      <!-- Iconos SVG inline -->
+      <div class="card" style="text-align:center; padding:24px 16px;">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;">
+          <rect x="4" y="8" width="24" height="16" rx="3" stroke="#116EF0" stroke-width="1.5"/>
+          <line x1="4" y1="13" x2="28" y2="13" stroke="#116EF0" stroke-width="1.5"/>
+          <rect x="7" y="16" width="6" height="2" rx="1" fill="#116EF0"/>
+        </svg>
+        <div style="font-size:11px; color:var(--gray-400);">Payment</div>
+      </div>
+      <div class="card" style="text-align:center; padding:24px 16px;">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;">
+          <circle cx="16" cy="16" r="10" stroke="#116EF0" stroke-width="1.5"/>
+          <path d="M16 10v6l4 2" stroke="#116EF0" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:11px; color:var(--gray-400);">Time</div>
+      </div>
+      <div class="card" style="text-align:center; padding:24px 16px;">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;">
+          <path d="M8 20L16 12L20 16L28 8" stroke="#116EF0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 8h6v6" stroke="#116EF0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="font-size:11px; color:var(--gray-400);">Growth</div>
+      </div>
+      <div class="card" style="text-align:center; padding:24px 16px;">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;">
+          <circle cx="10" cy="16" r="3" stroke="#116EF0" stroke-width="1.5"/>
+          <circle cx="22" cy="10" r="3" stroke="#116EF0" stroke-width="1.5"/>
+          <circle cx="22" cy="22" r="3" stroke="#116EF0" stroke-width="1.5"/>
+          <line x1="13" y1="15" x2="19" y2="11" stroke="#116EF0" stroke-width="1.5"/>
+          <line x1="13" y1="17" x2="19" y2="21" stroke="#116EF0" stroke-width="1.5"/>
+        </svg>
+        <div style="font-size:11px; color:var(--gray-400);">Connect</div>
+      </div>
+      <div class="card" style="text-align:center; padding:24px 16px;">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;">
+          <rect x="6" y="6" width="20" height="20" rx="3" stroke="#116EF0" stroke-width="1.5"/>
+          <line x1="11" y1="16" x2="21" y2="16" stroke="#116EF0" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="11" y1="12" x2="21" y2="12" stroke="#116EF0" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="11" y1="20" x2="17" y2="20" stroke="#116EF0" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div style="font-size:11px; color:var(--gray-400);">Invoice</div>
+      </div>
+      <div class="card" style="text-align:center; padding:24px 16px;">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px;">
+          <path d="M16 4L28 10V22L16 28L4 22V10L16 4Z" stroke="#116EF0" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="4" stroke="#116EF0" stroke-width="1.5"/>
+        </svg>
+        <div style="font-size:11px; color:var(--gray-400);">Security</div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px; padding:24px; background:var(--gray-100); border-radius:12px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px;">
+        <div>
+          <div style="font-size:13px; font-weight:600; color:var(--blue); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.08em;">Estilo</div>
+          <div style="font-size:14px; color:var(--gray-600);">Outline · 1.5px stroke · Sin relleno</div>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:600; color:var(--blue); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.08em;">Tamaños</div>
+          <div style="font-size:14px; color:var(--gray-600);">16px · 24px · 32px · 48px</div>
+        </div>
+        <div>
+          <div style="font-size:13px; font-weight:600; color:var(--blue); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.08em;">Colores</div>
+          <div style="font-size:14px; color:var(--gray-600);">#116EF0 · #000000 · #FFFFFF</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       PHOTOGRAPHY SYSTEM
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- ── PHOTO PRINCIPLES ──────────────────────────────── -->
+  <section id="photo-principles" class="section">
+    <div class="section-label">12 — Photography System</div>
+    <h2 class="section-title">Photography<br><em>Principles.</em></h2>
+    <p class="section-body">La fotografía de NetPay debe sentirse real y documental. Luz natural. Ambientes de trabajo reales. Personas realizando tareas cotidianas. Momentos capturados en acción.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px;">
+      <div class="card-dark">
+        <div style="font-size:32px; margin-bottom:16px;">📸</div>
+        <div style="font-size:16px; font-weight:700; color:var(--white); margin-bottom:12px;">Real y documental</div>
+        <div style="font-size:14px; color:rgba(255,255,255,0.6); line-height:1.7;">Fotografía que captura la realidad del negocio mexicano. Sin poses artificiales. Sin escenarios perfectos.</div>
+      </div>
+      <div class="card-dark">
+        <div style="font-size:32px; margin-bottom:16px;">☀️</div>
+        <div style="font-size:16px; font-weight:700; color:var(--white); margin-bottom:12px;">Luz natural</div>
+        <div style="font-size:14px; color:rgba(255,255,255,0.6); line-height:1.7;">Siempre luz natural o disponible. Evitar iluminación de estudio que se sienta artificial o corporativa.</div>
+      </div>
+      <div class="card-dark">
+        <div style="font-size:32px; margin-bottom:16px;">⚡</div>
+        <div style="font-size:16px; font-weight:700; color:var(--white); margin-bottom:12px;">Mid-action</div>
+        <div style="font-size:14px; color:rgba(255,255,255,0.6); line-height:1.7;">Momentos capturados en plena acción. El negocio operando. La tecnología NetPay presente pero no protagonista.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub-title">Integración del producto</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px;">
+      <div class="card">
+        <div style="font-size:13px; font-weight:700; color:var(--blue); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.08em;">✓ El dispositivo NetPay debe aparecer</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.8;">
+          En uso activo por personas reales.<br>
+          En contexto de negocio auténtico.<br>
+          Manejado naturalmente, no posado.<br>
+          Como parte del ambiente, no como héroe.
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:13px; font-weight:700; color:#E53935; margin-bottom:12px; text-transform:uppercase; letter-spacing:0.08em;">✗ Nunca como</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.8;">
+          Foto de producto aislado sobre fondo blanco.<br>
+          Escena posada o artificial.<br>
+          Protagonista principal de la imagen.<br>
+          Imagen de stock genérica.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PHOTO ENVIRONMENTS ─────────────────────────────── -->
+  <section id="photo-environments" class="section">
+    <div class="section-label">13 — Business Environments</div>
+    <h2 class="section-title">Ambientes<br><em>de negocio.</em></h2>
+    <p class="section-body">NetPay vive donde los negocios mexicanos operan. Estos son los ambientes auténticos donde la marca debe fotografiarse.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:48px;">
+      <div style="background:var(--blue-sky); border-radius:16px; padding:28px 20px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">☕</div>
+        <div style="font-size:14px; font-weight:600;">Cafeterías</div>
+      </div>
+      <div style="background:var(--blue-sky); border-radius:16px; padding:28px 20px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">⛽</div>
+        <div style="font-size:14px; font-weight:600;">Gasolineras</div>
+      </div>
+      <div style="background:var(--blue-sky); border-radius:16px; padding:28px 20px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">🛍️</div>
+        <div style="font-size:14px; font-weight:600;">Retail</div>
+      </div>
+      <div style="background:var(--blue-sky); border-radius:16px; padding:28px 20px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">🍽️</div>
+        <div style="font-size:14px; font-weight:600;">Restaurantes</div>
+      </div>
+      <div style="background:var(--blue-sky); border-radius:16px; padding:28px 20px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">🔧</div>
+        <div style="font-size:14px; font-weight:600;">Servicios</div>
+      </div>
+      <div style="background:var(--blue-sky); border-radius:16px; padding:28px 20px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">🏥</div>
+        <div style="font-size:14px; font-weight:600;">Salud</div>
+      </div>
+      <div style="background:var(--blue-sky); border-radius:16px; padding:28px 20px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">✂️</div>
+        <div style="font-size:14px; font-weight:600;">Barberías</div>
+      </div>
+      <div style="background:var(--blue-sky); border-radius:16px; padding:28px 20px; text-align:center;">
+        <div style="font-size:36px; margin-bottom:12px;">🏪</div>
+        <div style="font-size:14px; font-weight:600;">Mercados</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       COMPONENT SYSTEM
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- ── UI COMPONENTS ─────────────────────────────────── -->
+  <section id="ui-components" class="section">
+    <div class="section-label">14 — Component System</div>
+    <h2 class="section-title">UI<br><em>Components.</em></h2>
+    <p class="section-body">Componentes reutilizables que forman la base de las interfaces de NetPay. Consistentes, accesibles y coherentes con la marca.</p>
+
+    <!-- Buttons -->
+    <div class="sub-title" style="margin-top:48px;">Buttons</div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:24px; align-items:center;">
+      <button style="background:var(--blue); color:var(--white); border:none; padding:14px 28px; border-radius:8px; font-size:15px; font-weight:600; font-family:var(--font-main); cursor:pointer;">Cobrar ahora</button>
+      <button style="background:var(--black); color:var(--white); border:none; padding:14px 28px; border-radius:8px; font-size:15px; font-weight:600; font-family:var(--font-main); cursor:pointer;">Conectar</button>
+      <button style="background:transparent; color:var(--blue); border:1.5px solid var(--blue); padding:14px 28px; border-radius:8px; font-size:15px; font-weight:600; font-family:var(--font-main); cursor:pointer;">Ver más</button>
+      <button style="background:var(--gray-100); color:var(--gray-600); border:none; padding:14px 28px; border-radius:8px; font-size:15px; font-weight:600; font-family:var(--font-main); cursor:pointer;" disabled>Deshabilitado</button>
+    </div>
+
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:16px; align-items:center;">
+      <button style="background:var(--blue); color:var(--white); border:none; padding:10px 20px; border-radius:6px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer;">Small</button>
+      <button style="background:var(--blue); color:var(--white); border:none; padding:14px 28px; border-radius:8px; font-size:15px; font-weight:600; font-family:var(--font-main); cursor:pointer;">Medium</button>
+      <button style="background:var(--blue); color:var(--white); border:none; padding:18px 36px; border-radius:10px; font-size:17px; font-weight:600; font-family:var(--font-main); cursor:pointer;">Large</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Input Fields -->
+    <div class="sub-title">Input Fields</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px; max-width:700px;">
+      <div>
+        <label style="font-size:13px; font-weight:600; color:var(--black); display:block; margin-bottom:8px;">Nombre del negocio</label>
+        <input type="text" placeholder="Ej. Café Central" style="width:100%; padding:12px 16px; border:1.5px solid var(--gray-200); border-radius:8px; font-size:15px; font-family:var(--font-main); outline:none; color:var(--black);" />
+      </div>
+      <div>
+        <label style="font-size:13px; font-weight:600; color:var(--black); display:block; margin-bottom:8px;">Monto a cobrar</label>
+        <input type="text" placeholder="$0.00" style="width:100%; padding:12px 16px; border:1.5px solid var(--blue); border-radius:8px; font-size:15px; font-family:var(--font-main); outline:none; color:var(--black);" />
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Cards -->
+    <div class="sub-title">Cards</div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:24px;">
+      <div style="border:1px solid var(--gray-200); border-radius:16px; overflow:hidden;">
+        <div style="background:var(--blue); height:80px;"></div>
+        <div style="padding:24px;">
+          <div style="font-size:16px; font-weight:700; margin-bottom:8px;">Card Estándar</div>
+          <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Tarjeta con encabezado de color y contenido.</div>
+        </div>
+      </div>
+      <div style="border-left:4px solid var(--blue); border-radius:0 16px 16px 0; padding:24px; background:var(--gray-100);">
+        <div style="font-size:16px; font-weight:700; margin-bottom:8px;">Card con Acento</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Tarjeta con borde izquierdo de color primario.</div>
+      </div>
+      <div style="border:1.5px solid var(--blue); border-radius:16px; padding:24px;">
+        <div style="font-size:16px; font-weight:700; margin-bottom:8px;">Card Outline</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Tarjeta con borde de color primario.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Alerts -->
+    <div class="sub-title">Alerts</div>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:24px; max-width:600px;">
+      <div style="background:rgba(17,110,240,0.08); border:1px solid rgba(17,110,240,0.2); border-radius:10px; padding:16px 20px; font-size:14px; color:var(--blue); font-weight:500;">
+        ℹ️ &nbsp; Tu terminal está conectada y lista para cobrar.
+      </div>
+      <div style="background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.2); border-radius:10px; padding:16px 20px; font-size:14px; color:#16A34A; font-weight:500;">
+        ✓ &nbsp; Pago procesado exitosamente. $1,250.00 MXN
+      </div>
+      <div style="background:rgba(234,237,104,0.3); border:1px solid rgba(180,183,0,0.3); border-radius:10px; padding:16px 20px; font-size:14px; color:#7A7D00; font-weight:500;">
+        ⚠️ &nbsp; Conexión inestable. Verifica tu red.
+      </div>
+      <div style="background:rgba(229,57,53,0.08); border:1px solid rgba(229,57,53,0.2); border-radius:10px; padding:16px 20px; font-size:14px; color:#E53935; font-weight:500;">
+        ✕ &nbsp; Error al procesar el pago. Intenta nuevamente.
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAYMENT COMPONENTS ─────────────────────────────── -->
+  <section id="payment-components" class="section">
+    <div class="section-label">15 — Payment UI</div>
+    <h2 class="section-title">Payment<br><em>Components.</em></h2>
+    <p class="section-body">Componentes específicos para flujos de pago. Diseñados para claridad, velocidad y confianza en el momento de la transacción.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:48px;">
+
+      <!-- Payment Card UI -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Payment Card UI</div>
+        <div style="background:linear-gradient(135deg, #116EF0, #0A4DB0); border-radius:20px; padding:32px; color:white; max-width:340px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:32px;">
+            <div style="font-size:20px; font-weight:800; letter-spacing:-0.02em;">netpay<span style="opacity:0.6;">.</span></div>
+            <div style="width:40px; height:28px; border-radius:4px; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center;">
+              <div style="width:24px; height:16px; border-radius:2px; background:rgba(255,255,255,0.4);"></div>
+            </div>
+          </div>
+          <div style="font-size:18px; font-weight:600; letter-spacing:0.15em; margin-bottom:24px;">•••• •••• •••• 4521</div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+              <div style="font-size:10px; opacity:0.6; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">Titular</div>
+              <div style="font-size:14px; font-weight:600;">NOMBRE APELLIDO</div>
+            </div>
+            <div>
+              <div style="font-size:10px; opacity:0.6; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">Vence</div>
+              <div style="font-size:14px; font-weight:600;">12/27</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Payment Module -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">QR Payment Module</div>
+        <div style="border:1px solid var(--gray-200); border-radius:20px; padding:32px; max-width:280px;">
+          <div style="font-size:15px; font-weight:700; margin-bottom:8px;">Cobrar con QR</div>
+          <div style="font-size:13px; color:var(--gray-600); margin-bottom:24px;">Comparte tu código para recibir pagos al instante.</div>
+          <div style="width:120px; height:120px; background:var(--gray-100); border-radius:12px; margin:0 auto 24px; display:flex; align-items:center; justify-content:center;">
+            <div style="font-size:11px; color:var(--gray-400); text-align:center;">QR Code<br>Placeholder</div>
+          </div>
+          <button style="width:100%; background:var(--blue); color:white; border:none; padding:12px; border-radius:8px; font-size:14px; font-weight:600; font-family:var(--font-main); cursor:pointer;">Ver mi QR</button>
+        </div>
+      </div>
+
+      <!-- Transaction List -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Transaction List</div>
+        <div style="border:1px solid var(--gray-200); border-radius:16px; overflow:hidden; max-width:360px;">
+          <div style="padding:20px 24px; border-bottom:1px solid var(--gray-200); display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:14px; font-weight:600;">Café Central</div>
+              <div style="font-size:12px; color:var(--gray-400);">Hoy, 10:32 AM</div>
+            </div>
+            <div style="font-size:15px; font-weight:700; color:#16A34A;">+$450.00</div>
+          </div>
+          <div style="padding:20px 24px; border-bottom:1px solid var(--gray-200); display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:14px; font-weight:600;">Taquería El Sol</div>
+              <div style="font-size:12px; color:var(--gray-400);">Hoy, 09:15 AM</div>
+            </div>
+            <div style="font-size:15px; font-weight:700; color:#16A34A;">+$1,200.00</div>
+          </div>
+          <div style="padding:20px 24px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:14px; font-weight:600;">Ferretería Norte</div>
+              <div style="font-size:12px; color:var(--gray-400);">Ayer, 06:45 PM</div>
+            </div>
+            <div style="font-size:15px; font-weight:700; color:#16A34A;">+$3,800.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Summary -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Dashboard Summary Card</div>
+        <div style="background:var(--black); border-radius:20px; padding:32px; max-width:320px; color:white;">
+          <div style="font-size:13px; opacity:0.5; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.08em;">Ventas de hoy</div>
+          <div style="font-size:40px; font-weight:800; letter-spacing:-0.02em; margin-bottom:4px;">$24,350</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:24px;">MXN · 47 transacciones</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="background:rgba(34,197,94,0.2); color:#4ADE80; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600;">↑ +12.4%</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.4);">vs. ayer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── APPLICATIONS ──────────────────────────────────── -->
+  <section id="aplicaciones" class="section">
+    <div class="section-label">17 — APPLICATIONS</div>
+    <h2 class="section-title">Real World <span style="color:var(--blue);">Applications.</span></h2>
+    <p class="section-body">El Brand System en acción. Cómo NetPay se ve en diferentes contextos y plataformas.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:40px; margin-top:48px;">
+      <!-- Web Application -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Web Application</div>
+        <div style="background:var(--gray-100); border-radius:16px; padding:24px; min-height:300px; display:flex; align-items:center; justify-content:center; border:1px solid var(--gray-200);">
+          <div style="text-align:center;">
+            <div style="font-size:48px; margin-bottom:12px;">🖥️</div>
+            <div style="font-size:14px; font-weight:600; color:var(--gray-800); margin-bottom:8px;">Dashboard Web</div>
+            <div style="font-size:12px; color:var(--gray-600);">Interfaz completa de gestión</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Application -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Mobile Application</div>
+        <div style="background:var(--gray-100); border-radius:16px; padding:24px; min-height:300px; display:flex; align-items:center; justify-content:center; border:1px solid var(--gray-200);">
+          <div style="text-align:center;">
+            <div style="font-size:48px; margin-bottom:12px;">📱</div>
+            <div style="font-size:14px; font-weight:600; color:var(--gray-800); margin-bottom:8px;">App Móvil</div>
+            <div style="font-size:12px; color:var(--gray-600);">Pagos en cualquier lugar</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Marketing -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Email Marketing</div>
+        <div style="background:var(--gray-100); border-radius:16px; padding:24px; min-height:300px; display:flex; align-items:center; justify-content:center; border:1px solid var(--gray-200);">
+          <div style="text-align:center;">
+            <div style="font-size:48px; margin-bottom:12px;">📧</div>
+            <div style="font-size:14px; font-weight:600; color:var(--gray-800); margin-bottom:8px;">Campañas Email</div>
+            <div style="font-size:12px; color:var(--gray-600);">Comunicación consistente</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Social Media</div>
+        <div style="background:var(--gray-100); border-radius:16px; padding:24px; min-height:300px; display:flex; align-items:center; justify-content:center; border:1px solid var(--gray-200);">
+          <div style="text-align:center;">
+            <div style="font-size:48px; margin-bottom:12px;">📱</div>
+            <div style="font-size:14px; font-weight:600; color:var(--gray-800); margin-bottom:8px;">Redes Sociales</div>
+            <div style="font-size:12px; color:var(--gray-600);">Presencia consistente</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Print Materials -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Print Materials</div>
+        <div style="background:var(--gray-100); border-radius:16px; padding:24px; min-height:300px; display:flex; align-items:center; justify-content:center; border:1px solid var(--gray-200);">
+          <div style="text-align:center;">
+            <div style="font-size:48px; margin-bottom:12px;">🖨️</div>
+            <div style="font-size:14px; font-weight:600; color:var(--gray-800); margin-bottom:8px;">Materiales Impresos</div>
+            <div style="font-size:12px; color:var(--gray-600);">Tarjetas, folletos, posters</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outdoor Advertising -->
+      <div>
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gray-400); margin-bottom:16px;">Outdoor Advertising</div>
+        <div style="background:var(--gray-100); border-radius:16px; padding:24px; min-height:300px; display:flex; align-items:center; justify-content:center; border:1px solid var(--gray-200);">
+          <div style="text-align:center;">
+            <div style="font-size:48px; margin-bottom:12px;">🏙️</div>
+            <div style="font-size:14px; font-weight:600; color:var(--gray-800); margin-bottom:8px;">Publicidad Exterior</div>
+            <div style="font-size:12px; color:var(--gray-600);">Vallas, transporte, eventos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CAMPAIGN TOOLKIT ──────────────────────────────────── -->
+  <section id="campaign-toolkit" class="section">
+    <div class="section-label">18 — CAMPAIGN TOOLKIT</div>
+    <h2 class="section-title">Campaign <span style="color:var(--blue);">Toolkit.</span></h2>
+    <p class="section-body">Kit de herramientas para ejecutar campañas de marca. Todo lo que necesitas para comunicar con consistencia.</p>
+
+    <div style="margin-top:48px;">
+      <h3 style="font-size:24px; font-weight:700; margin-bottom:24px;">Campaña 2026: "netpay no se raja"</h3>
+      
+      <div style="background:var(--blue); border-radius:20px; padding:40px; margin-bottom:40px; color:white;">
+        <div style="font-size:14px; opacity:0.8; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.1em;">Concepto Principal</div>
+        <div style="font-size:48px; font-weight:800; line-height:1.1; margin-bottom:24px;">netpay<br>no se raja.</div>
+        <div style="font-size:16px; line-height:1.6; max-width:600px;">
+          México es un país que trabaja. Los negocios abren cada día, venden, cobran y siguen operando bajo presión. NetPay está construido para esa realidad. Por eso NetPay no se raja.
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
+        <!-- Social Media Assets -->
+        <div style="border:1px solid var(--gray-200); border-radius:16px; padding:24px;">
+          <div style="font-size:14px; font-weight:700; margin-bottom:8px; color:var(--black);">Social Media Assets</div>
+          <div style="font-size:13px; color:var(--gray-600); margin-bottom:16px; line-height:1.6;">
+            Piezas cuadradas (1080x1080px) para Instagram, Facebook y LinkedIn.
+          </div>
+          <div style="background:var(--gray-100); border-radius:12px; height:120px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+            <div style="text-align:center; font-size:12px; color:var(--gray-600);">1080x1080px</div>
+          </div>
+          <button style="width:100%; background:var(--blue); color:white; border:none; padding:10px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer;">↓ Descargar</button>
+        </div>
+
+        <!-- Email Templates -->
+        <div style="border:1px solid var(--gray-200); border-radius:16px; padding:24px;">
+          <div style="font-size:14px; font-weight:700; margin-bottom:8px; color:var(--black);">Email Templates</div>
+          <div style="font-size:13px; color:var(--gray-600); margin-bottom:16px; line-height:1.6;">
+            Plantillas HTML responsivas para campañas de email marketing.
+          </div>
+          <div style="background:var(--gray-100); border-radius:12px; height:120px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+            <div style="text-align:center; font-size:12px; color:var(--gray-600);">HTML + CSS</div>
+          </div>
+          <button style="width:100%; background:var(--blue); color:white; border:none; padding:10px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer;">↓ Descargar</button>
+        </div>
+
+        <!-- Video Guidelines -->
+        <div style="border:1px solid var(--gray-200); border-radius:16px; padding:24px;">
+          <div style="font-size:14px; font-weight:700; margin-bottom:8px; color:var(--black);">Video Guidelines</div>
+          <div style="font-size:13px; color:var(--gray-600); margin-bottom:16px; line-height:1.6;">
+            Especificaciones para videos de campaña en diferentes plataformas.
+          </div>
+          <div style="background:var(--gray-100); border-radius:12px; height:120px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+            <div style="text-align:center; font-size:12px; color:var(--gray-600);">16:9, 9:16, 1:1</div>
+          </div>
+          <button style="width:100%; background:var(--blue); color:white; border:none; padding:10px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer;">↓ Descargar</button>
+        </div>
+
+        <!-- Brand Guidelines PDF -->
+        <div style="border:1px solid var(--gray-200); border-radius:16px; padding:24px;">
+          <div style="font-size:14px; font-weight:700; margin-bottom:8px; color:var(--black);">Brand Guidelines PDF</div>
+          <div style="font-size:13px; color:var(--gray-600); margin-bottom:16px; line-height:1.6;">
+            Documento completo con todas las reglas de marca en PDF.
+          </div>
+          <div style="background:var(--gray-100); border-radius:12px; height:120px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+            <div style="text-align:center; font-size:12px; color:var(--gray-600);">PDF 30MB</div>
+          </div>
+          <button style="width:100%; background:var(--blue); color:white; border:none; padding:10px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer;">↓ Descargar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── POS INTERFACE ──────────────────────────────────── -->
+  <section id="pos-interface" class="section">
+    <div class="section-label">19 — POS Interface</div>
+    <h2 class="section-title">POS<br><em>Interface.</em></h2>
+    <p class="section-body">Interfaz de la terminal de punto de venta. Diseñada para claridad máxima en el momento del cobro. Simple, rápida, confiable.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:48px; align-items:start;">
+      <div>
+        <!-- Terminal Screen -->
+        <div style="background:var(--black); border-radius:24px; padding:40px; max-width:320px; margin:0 auto;">
+          <div style="text-align:center; margin-bottom:32px;">
+            <div style="font-size:13px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px;">Total a cobrar</div>
+            <div style="font-size:56px; font-weight:800; color:var(--white); letter-spacing:-0.03em; line-height:1;">$450<span style="font-size:28px; opacity:0.5;">.00</span></div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-top:8px;">MXN</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.05); border-radius:16px; padding:20px; text-align:center; margin-bottom:16px;">
+            <div style="font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:8px;">Inserta o acerca tu tarjeta</div>
+            <div style="font-size:32px;">💳</div>
+          </div>
+          <div style="background:var(--blue); border-radius:12px; padding:16px; text-align:center; font-size:15px; font-weight:700; color:white;">
+            Cobrar $450.00
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sub-title">Estados de la terminal</div>
+        <div style="display:flex; flex-direction:column; gap:16px; margin-top:24px;">
+          <div style="padding:20px; background:var(--gray-100); border-radius:12px; display:flex; align-items:center; gap:16px;">
+            <div style="width:12px; height:12px; border-radius:50%; background:#16A34A; flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:14px; font-weight:600;">Conectada y lista</div>
+              <div style="font-size:13px; color:var(--gray-600);">Terminal activa, esperando pago.</div>
+            </div>
+          </div>
+          <div style="padding:20px; background:var(--gray-100); border-radius:12px; display:flex; align-items:center; gap:16px;">
+            <div style="width:12px; height:12px; border-radius:50%; background:var(--blue); flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:14px; font-weight:600;">Procesando pago</div>
+              <div style="font-size:13px; color:var(--gray-600);">Transacción en curso.</div>
+            </div>
+          </div>
+          <div style="padding:20px; background:var(--gray-100); border-radius:12px; display:flex; align-items:center; gap:16px;">
+            <div style="width:12px; height:12px; border-radius:50%; background:#EAED68; flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:14px; font-weight:600;">Pago confirmado</div>
+              <div style="font-size:13px; color:var(--gray-600);">Transacción exitosa.</div>
+            </div>
+          </div>
+          <div style="padding:20px; background:var(--gray-100); border-radius:12px; display:flex; align-items:center; gap:16px;">
+            <div style="width:12px; height:12px; border-radius:50%; background:#E53935; flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:14px; font-weight:600;">Error de conexión</div>
+              <div style="font-size:13px; color:var(--gray-600);">Verificar red o reintentar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       APPLICATIONS
+  ═══════════════════════════════════════════════════════ -->
+
+  <section id="applications" class="section">
+    <div class="section-label">17 — Applications</div>
+    <h2 class="section-title">Real world<br><em>applications.</em></h2>
+    <p class="section-body">Ejemplos de uso real de la marca NetPay en diferentes contextos de negocio mexicano.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:48px;">
+
+      <div style="background:var(--blue); border-radius:20px; padding:48px; color:white; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-40px; right:-40px; width:200px; height:200px; border-radius:50%; background:rgba(255,255,255,0.05);"></div>
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; opacity:0.6; margin-bottom:24px;">Retail Checkout</div>
+        <div style="font-size:36px; font-weight:800; line-height:1.2; margin-bottom:24px;">cobra.<br>vende.<br>continúa.</div>
+        <div style="font-size:14px; opacity:0.7; line-height:1.6;">Tiendas de retail. Punto de venta físico. Cobro rápido con tarjeta, QR o efectivo.</div>
+        <div style="margin-top:32px; font-size:13px; font-weight:700; opacity:0.5;">netpay.</div>
+      </div>
+
+      <div style="background:var(--black); border-radius:20px; padding:48px; color:white; position:relative; overflow:hidden;">
+        <div style="position:absolute; bottom:-40px; left:-40px; width:200px; height:200px; border-radius:50%; background:rgba(17,110,240,0.1);"></div>
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; opacity:0.4; margin-bottom:24px;">Gasolineras</div>
+        <div style="font-size:36px; font-weight:800; line-height:1.2; margin-bottom:24px;">opera.<br>gestiona.<br>sincroniza.</div>
+        <div style="font-size:14px; opacity:0.5; line-height:1.6;">Gasolineras y estaciones de servicio. Control de múltiples bombas y transacciones.</div>
+        <div style="margin-top:32px; font-size:13px; font-weight:700; opacity:0.3;">netpay.</div>
+      </div>
+
+      <div style="background:var(--beige); border-radius:20px; padding:48px; position:relative; overflow:hidden; border:1px solid var(--gray-200);">
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray-400); margin-bottom:24px;">Cafeterías</div>
+        <div style="font-size:36px; font-weight:800; line-height:1.2; margin-bottom:24px; color:var(--black);">recibe.<br>prepara.<br>vende.</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Cafeterías y restaurantes. Gestión de órdenes, cobro en mesa y control de caja.</div>
+        <div style="margin-top:32px; font-size:13px; font-weight:700; color:var(--blue);">netpay.</div>
+      </div>
+
+      <div style="background:var(--blue-sky); border-radius:20px; padding:48px; position:relative; overflow:hidden;">
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); margin-bottom:24px;">Servicios Profesionales</div>
+        <div style="font-size:36px; font-weight:800; line-height:1.2; margin-bottom:24px; color:var(--black);">agenda.<br>atiende.<br>cobra.</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Consultorios, despachos y servicios. Cobro profesional con facturación integrada.</div>
+        <div style="margin-top:32px; font-size:13px; font-weight:700; color:var(--blue);">netpay.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       CAMPAIGN TOOLKIT
+  ═══════════════════════════════════════════════════════ -->
+
+  <section id="campaign-toolkit" class="section">
+    <div class="section-label">18 — Campaign Toolkit</div>
+    <h2 class="section-title">Campaign<br><em>Toolkit.</em></h2>
+    <p class="section-body">Plantillas para uso en marketing. Todos los materiales de campaña siguen el formato de lenguaje operacional de NetPay.</p>
+
+    <!-- Social Media -->
+    <div class="sub-title" style="margin-top:48px;">Social Media Posts</div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px;">
+      <!-- Post 1 -->
+      <div style="background:var(--blue); border-radius:16px; aspect-ratio:1; padding:32px; display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-30px; right:-30px; width:150px; height:150px; border-radius:50%; background:rgba(255,255,255,0.06);"></div>
+        <div style="font-size:28px; font-weight:800; line-height:1.2; color:white; margin-bottom:16px;">cobra.<br>vende.<br>continúa.</div>
+        <div style="font-size:11px; font-weight:700; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.1em;">netpay.</div>
+      </div>
+      <!-- Post 2 -->
+      <div style="background:var(--black); border-radius:16px; aspect-ratio:1; padding:32px; display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-20px; left:-20px; width:120px; height:120px; border-radius:50%; background:rgba(17,110,240,0.2);"></div>
+        <div style="font-size:28px; font-weight:800; line-height:1.2; color:white; margin-bottom:16px;">netpay<br><span style="color:var(--blue);">no se raja.</span></div>
+        <div style="font-size:11px; font-weight:700; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.1em;">netpay.</div>
+      </div>
+      <!-- Post 3 -->
+      <div style="background:var(--yellow); border-radius:16px; aspect-ratio:1; padding:32px; display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden;">
+        <div style="font-size:28px; font-weight:800; line-height:1.2; color:var(--black); margin-bottom:16px;">donde tu<br>negocio<br>se conecta.</div>
+        <div style="font-size:11px; font-weight:700; color:rgba(0,0,0,0.4); text-transform:uppercase; letter-spacing:0.1em;">netpay.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- OOH Poster -->
+    <div class="sub-title">OOH Poster</div>
+    <div style="margin-top:24px; background:var(--black); border-radius:20px; padding:80px 64px; position:relative; overflow:hidden; max-width:600px;">
+      <div style="position:absolute; top:-100px; right:-100px; width:400px; height:400px; border-radius:50%; background:rgba(17,110,240,0.08);"></div>
+      <div style="font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:40px;">netpay — OOH Poster</div>
+      <div style="font-size:clamp(40px,5vw,72px); font-weight:800; line-height:1.05; letter-spacing:-0.03em; color:var(--white); margin-bottom:40px;">
+        cobra.<br>vende.<br><span style="color:var(--blue);">continúa.</span>
+      </div>
+      <div style="font-size:16px; font-weight:600; color:rgba(255,255,255,0.4);">netpay. · Donde tu negocio se conecta.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- POS Stickers -->
+    <div class="sub-title">POS Stickers</div>
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:24px;">
+      <div style="background:var(--blue); border-radius:12px; padding:16px 24px; display:flex; align-items:center; gap:12px;">
+        <div style="width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center;">
+          <div style="width:16px; height:16px; border-radius:50%; background:white;"></div>
+        </div>
+        <div style="font-size:14px; font-weight:700; color:white;">Aceptamos netpay</div>
+      </div>
+      <div style="background:var(--black); border-radius:12px; padding:16px 24px; display:flex; align-items:center; gap:12px;">
+        <div style="width:32px; height:32px; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center;">
+          <div style="width:16px; height:16px; border-radius:50%; background:white;"></div>
+        </div>
+        <div style="font-size:14px; font-weight:700; color:white;">Paga con QR</div>
+      </div>
+      <div style="background:white; border-radius:12px; padding:16px 24px; border:1.5px solid var(--gray-200); display:flex; align-items:center; gap:12px;">
+        <div style="width:32px; height:32px; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center;">
+          <div style="width:16px; height:16px; border-radius:50%; background:white;"></div>
+        </div>
+        <div style="font-size:14px; font-weight:700; color:var(--black);">Cobro sin contacto</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ASSETS
+  ═══════════════════════════════════════════════════════ -->
+
+  <section id="assets" class="section">
+    <div class="section-label">19 — Assets</div>
+    <h2 class="section-title">Assets &amp;<br><em>Downloads.</em></h2>
+    <p class="section-body">Todos los recursos de marca disponibles para descarga. Archivos de logo, set de íconos, paleta de colores, estilos tipográficos y librería de componentes Figma.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px;">
+      <div style="border:1px solid var(--gray-200); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px;">
+        <div style="font-size:36px;">🎨</div>
+        <div style="font-size:16px; font-weight:700;">Logo Files</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">SVG, PNG, PDF en todas las versiones: color, negativo, monocromático.</div>
+        <button style="margin-top:auto; background:var(--black); color:white; border:none; padding:12px 20px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer; display:flex; align-items:center; gap:8px; justify-content:center;">
+          ↓ Descargar
+        </button>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px;">
+        <div style="font-size:36px;">🔷</div>
+        <div style="font-size:16px; font-weight:700;">Icon Set</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">Set completo de íconos en SVG. Estilo outline, tamaños 16/24/32/48px.</div>
+        <button style="margin-top:auto; background:var(--black); color:white; border:none; padding:12px 20px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer; display:flex; align-items:center; gap:8px; justify-content:center;">
+          ↓ Descargar
+        </button>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px;">
+        <div style="font-size:36px;">🎭</div>
+        <div style="font-size:16px; font-weight:700;">Color Palette</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">Paleta completa en ASE, Figma Styles y CSS variables.</div>
+        <button style="margin-top:auto; background:var(--black); color:white; border:none; padding:12px 20px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer; display:flex; align-items:center; gap:8px; justify-content:center;">
+          ↓ Descargar
+        </button>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px;">
+        <div style="font-size:36px;">📝</div>
+        <div style="font-size:16px; font-weight:700;">Typography Styles</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">Estilos tipográficos para Figma, CSS y documentación completa de la escala.</div>
+        <button style="margin-top:auto; background:var(--black); color:white; border:none; padding:12px 20px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer; display:flex; align-items:center; gap:8px; justify-content:center;">
+          ↓ Descargar
+        </button>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px; background:var(--blue); border-color:var(--blue);">
+        <div style="font-size:36px;">⚡</div>
+        <div style="font-size:16px; font-weight:700; color:white;">Figma Component Library</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6;">Librería completa de componentes en Figma con Auto Layout, Color Styles y Variants.</div>
+        <button style="margin-top:auto; background:white; color:var(--blue); border:none; padding:12px 20px; border-radius:8px; font-size:13px; font-weight:700; font-family:var(--font-main); cursor:pointer; display:flex; align-items:center; gap:8px; justify-content:center;">
+          ↓ Abrir en Figma
+        </button>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px;">
+        <div style="font-size:36px;">📦</div>
+        <div style="font-size:16px; font-weight:700;">Brand Kit Completo</div>
+        <div style="font-size:13px; color:var(--gray-600); line-height:1.6;">Todo el Brand System en un solo archivo ZIP. Logo, íconos, colores, tipografía y guías.</div>
+        <button style="margin-top:auto; background:var(--black); color:white; border:none; padding:12px 20px; border-radius:8px; font-size:13px; font-weight:600; font-family:var(--font-main); cursor:pointer; display:flex; align-items:center; gap:8px; justify-content:center;">
+          ↓ Descargar todo
+        </button>
+      </div>
+    </div>
+
+    <!-- ICON SYSTEM SECTION -->
+    <h2 style="font-size:48px; font-weight:700; margin-bottom:16px;">Icon <span style="color:var(--blue);">System.</span></h2>
+    <p style="font-size:16px; color:var(--gray-600); margin-bottom:40px; max-width:600px; line-height:1.8;">Sistema de iconografía consistente que refuerza la identidad visual. Todos los iconos mantienen la misma estructura, peso y proporciones.</p>
+    
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:24px; margin-bottom:60px;">
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:24px; text-align:center;">
+        <div style="font-size:48px; margin-bottom:12px;">💳</div>
+        <div style="font-size:12px; font-weight:600; color:var(--gray-800);">Payment</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:24px; text-align:center;">
+        <div style="font-size:48px; margin-bottom:12px;">📊</div>
+        <div style="font-size:12px; font-weight:600; color:var(--gray-800);">Analytics</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:24px; text-align:center;">
+        <div style="font-size:48px; margin-bottom:12px;">🔗</div>
+        <div style="font-size:12px; font-weight:600; color:var(--gray-800);">Connect</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:24px; text-align:center;">
+        <div style="font-size:48px; margin-bottom:12px;">⚙️</div>
+        <div style="font-size:12px; font-weight:600; color:var(--gray-800);">Settings</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:24px; text-align:center;">
+        <div style="font-size:48px; margin-bottom:12px;">📱</div>
+        <div style="font-size:12px; font-weight:600; color:var(--gray-800);">Mobile</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:24px; text-align:center;">
+        <div style="font-size:48px; margin-bottom:12px;">🔒</div>
+        <div style="font-size:12px; font-weight:600; color:var(--gray-800);">Security</div>
+      </div>
+    </div>
+
+    <!-- PHOTOGRAPHY STYLE SECTION -->
+    <h2 style="font-size:48px; font-weight:700; margin-bottom:16px;">Photography <span style="color:var(--blue);">Style.</span></h2>
+    <p style="font-size:16px; color:var(--gray-600); margin-bottom:40px; max-width:600px; line-height:1.8;">La fotografía en NetPay es auténtica, cercana y operacional. Mostramos negocios reales en acción. Luz natural, composiciones limpias, personas trabajando.</p>
+    
+    <div style="background:var(--gray-100); border-radius:16px; padding:40px; margin-bottom:60px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+        <div style="background:var(--blue); border-radius:12px; height:300px; display:flex; align-items:center; justify-content:center; color:white; font-size:14px; text-align:center;">
+          Fotografía de negocio en acción
+        </div>
+        <div style="background:var(--blue); border-radius:12px; height:300px; display:flex; align-items:center; justify-content:center; color:white; font-size:14px; text-align:center;">
+          Detalle de operación
+        </div>
+      </div>
+      <div style="margin-top:24px; padding:24px; background:white; border-radius:12px;">
+        <div style="font-weight:600; margin-bottom:12px; color:var(--gray-800);">Principios fotográficos:</div>
+        <ul style="list-style:none; padding:0;">
+          <li style="padding:8px 0; color:var(--gray-600); font-size:14px;">✓ Luz natural y auténtica</li>
+          <li style="padding:8px 0; color:var(--gray-600); font-size:14px;">✓ Personas reales trabajando</li>
+          <li style="padding:8px 0; color:var(--gray-600); font-size:14px;">✓ Composiciones limpias y directas</li>
+          <li style="padding:8px 0; color:var(--gray-600); font-size:14px;">✓ Enfoque en la acción operacional</li>
+          <li style="padding:8px 0; color:var(--gray-600); font-size:14px;">✓ Paleta cálida y accesible</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRINCIPLES SECTION -->
+    <h2 style="font-size:48px; font-weight:700; margin-bottom:16px;">Design <span style="color:var(--blue);">Principles.</span></h2>
+    <p style="font-size:16px; color:var(--gray-600); margin-bottom:40px; max-width:600px; line-height:1.8;">Principios fundamentales que guían todas las decisiones de diseño en NetPay.</p>
+    
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; margin-bottom:60px;">
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px;">
+        <div style="font-size:24px; margin-bottom:12px;">🎯</div>
+        <div style="font-size:18px; font-weight:700; margin-bottom:12px; color:var(--black);">Claridad</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Todo debe ser claro y directo. Sin ambigüedades. El usuario siempre sabe dónde está y qué hacer.</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px;">
+        <div style="font-size:24px; margin-bottom:12px;">⚡</div>
+        <div style="font-size:18px; font-weight:700; margin-bottom:12px; color:var(--black);">Velocidad</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Diseñamos para la velocidad. Las operaciones no pueden esperar. Cada segundo cuenta.</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px;">
+        <div style="font-size:24px; margin-bottom:12px;">🔗</div>
+        <div style="font-size:18px; font-weight:700; margin-bottom:12px; color:var(--black);">Conexión</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Conectamos negocios. Cada elemento visual refuerza la idea de red y continuidad.</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px;">
+        <div style="font-size:24px; margin-bottom:12px;">🛡️</div>
+        <div style="font-size:18px; font-weight:700; margin-bottom:12px; color:var(--black);">Confianza</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">La confianza es fundamental. Diseño consistente, predecible y seguro.</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px;">
+        <div style="font-size:24px; margin-bottom:12px;">♿</div>
+        <div style="font-size:18px; font-weight:700; margin-bottom:12px; color:var(--black);">Accesibilidad</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Diseñamos para todos. Contraste, legibilidad, navegación clara.</div>
+      </div>
+      <div style="border:1px solid var(--gray-200); border-radius:12px; padding:32px;">
+        <div style="font-size:24px; margin-bottom:12px;">🎨</div>
+        <div style="font-size:18px; font-weight:700; margin-bottom:12px; color:var(--black);">Consistencia</div>
+        <div style="font-size:14px; color:var(--gray-600); line-height:1.6;">Un sistema coherente. Mismos patrones, mismas reglas, en todos lados.</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="margin-top:80px; padding-top:40px; border-top:1px solid var(--gray-200); display:flex; justify-content:space-between; align-items:center; flex-wrap:gap;">
+      <div>
+        <div style="font-size:22px; font-weight:800; letter-spacing:-0.02em; color:var(--blue);">netpay<span style="color:var(--black);">.</span></div>
+        <div style="font-size:12px; color:var(--gray-400); margin-top:4px;">Connecting business in motion.</div>
+      </div>
+      <div style="font-size:12px; color:var(--gray-400); text-align:right;">
+        Brand System 2026<br>
+        Información Confidencial
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     SCROLLSPY SCRIPT
+════════════════════════════════════════════════════════ -->
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-item');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Smooth scroll
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
